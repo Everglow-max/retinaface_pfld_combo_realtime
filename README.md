@@ -16,6 +16,8 @@
 - `combo_camera.py`：主程序
 - `run.sh`：一键启动脚本（支持环境变量调参）
 - `requirements.txt`：运行依赖
+- `models/RetinaFace_mobile320.onnx`：RetinaFace ONNX 模型（约 1.7MB）
+- `models/checkpoint_best.pth.tar`：PFLD 权重（约 21MB）
 
 ## 运行方法
 
@@ -28,8 +30,8 @@ cd /home/everglow/retinaface_pfld_combo_realtime
 
 ## 默认模型路径
 
-- RetinaFace：`/home/everglow/Downloads/rknn/rknn/examples/RetinaFace/model/RetinaFace_mobile320.onnx`
-- PFLD：`/home/everglow/PFLD-pytorch/checkpoint/snapshot/checkpoint_best.pth.tar`
+- RetinaFace：`./models/RetinaFace_mobile320.onnx`
+- PFLD：`./models/checkpoint_best.pth.tar`
 
 如果你要换模型路径，可用环境变量：
 
@@ -37,6 +39,13 @@ cd /home/everglow/retinaface_pfld_combo_realtime
 RETINA_MODEL=/path/to/RetinaFace_mobile320.onnx \
 PFLD_MODEL=/path/to/checkpoint_best.pth.tar \
 ./run.sh
+```
+
+注意：当前脚本会从 `PFLD_REPO` 导入 `models/pfld.py`（默认 `/home/everglow/PFLD-pytorch`）。
+如路径不同，可这样运行：
+
+```bash
+PFLD_REPO=/path/to/PFLD-pytorch ./run.sh
 ```
 
 ## 关键参数（常用）

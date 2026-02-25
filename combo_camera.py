@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import argparse
+import os
 import sys
 import time
 from itertools import product
@@ -374,14 +375,15 @@ def assign_tracks(dets, tracks, frame_idx, match_ratio):
 
 def parse_args():
     parser = argparse.ArgumentParser(description="RetinaFace + PFLD realtime camera demo")
+    default_dir = os.path.dirname(os.path.abspath(__file__))
     parser.add_argument(
         "--retina_model",
-        default="/home/everglow/Downloads/rknn/rknn/examples/RetinaFace/model/RetinaFace_mobile320.onnx",
+        default=os.path.join(default_dir, "models", "RetinaFace_mobile320.onnx"),
         type=str,
     )
     parser.add_argument(
         "--pfld_model",
-        default="/home/everglow/PFLD-pytorch/checkpoint/snapshot/checkpoint_best.pth.tar",
+        default=os.path.join(default_dir, "models", "checkpoint_best.pth.tar"),
         type=str,
     )
     parser.add_argument(
